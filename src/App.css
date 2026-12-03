@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+.app {
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(135deg, #0f766e, #0891b2);
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.brand h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.subtitle {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.actions button {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.actions button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+.actions .primary {
+  background: #fbbf24;
+  color: #1f2937;
+  border-color: #fbbf24;
+  font-weight: 600;
+}
+.actions .danger {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+.progress-pill {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.section-nav {
+  background: white;
+  padding: 10px 24px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 62px;
+  z-index: 9;
+}
+.section-nav a {
+  text-decoration: none;
+  color: #0f766e;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.section-nav a:hover {
+  background: #ccfbf1;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  scroll-margin-top: 130px;
+}
+.card h2 {
+  margin: 0 0 16px;
+  color: #0f766e;
+  font-size: 1.2rem;
+  border-bottom: 2px solid #ccfbf1;
+  padding-bottom: 8px;
+}
+.card h3 {
+  color: #374151;
+  margin: 16px 0 10px;
+  font-size: 1rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 720px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: white;
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: #0891b2;
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.15);
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #f9fafb;
+  padding: 10px;
+  border-radius: 8px;
+}
+.contact-row strong {
+  grid-column: 1 / -1;
+  font-size: 0.85rem;
+  color: #0f766e;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+}
+.data-table th,
+.data-table td {
+  border: 1px solid #e5e7eb;
+  padding: 8px;
+  text-align: left;
+}
+.data-table th {
+  background: #f0fdfa;
+  color: #0f766e;
+  font-weight: 600;
+}
+.data-table input,
+.data-table select {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.radio-group,
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.radio,
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.radio input,
+.checkbox input {
+  cursor: pointer;
+}
+
+.hint {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  border-left: 4px solid #f59e0b;
+}
+
+.end {
+  text-align: center;
+  padding: 30px;
+  color: #6b7280;
+}
+.end button {
+  margin-top: 10px;
+  font-size: 1rem;
+  padding: 10px 20px;
+}
+
+.primary {
+  background: #0891b2;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.primary:hover {
+  background: #0e7490;
+}
+
+@media print {
+  .topbar,
+  .section-nav,
+  .actions,
+  .end button {
+    display: none !important;
+  }
+  .card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
