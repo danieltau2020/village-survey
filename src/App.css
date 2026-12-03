@@ -130,6 +130,21 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
+.info-banner {
+  background: #d1fae5;
+  color: #065f46;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 14px 0;
+  border-left: 4px solid #10b981;
+  font-size: 0.9rem;
+}
+
+.field select:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
 @media (max-width: 720px) {
   .grid-2,
   .grid-3 {

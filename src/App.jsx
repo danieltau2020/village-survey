@@ -1,8 +1,194 @@
 import { useState, useEffect } from "react";
 
+// ========== REGION → VILLAGE MAPPING (from CSV) ==========
+const REGION_VILLAGES = {
+  "Mine Villages": [
+    { id: 1, code: 101, name: "Atemkit" },
+    { id: 2, code: 102, name: "Bultem" },
+    { id: 3, code: 103, name: "Finalbin" },
+    { id: 4, code: 104, name: "Kavorabip" },
+    { id: 5, code: 105, name: "Migalsimbip" },
+    { id: 6, code: 106, name: "Wangbin" },
+  ],
+  "North Ok Tedi": [
+    { id: 7, code: 201, name: "Ankit" },
+    { id: 8, code: 202, name: "Boliwogam" },
+    { id: 9, code: 203, name: "Boungkim" },
+    { id: 10, code: 204, name: "Bumbin" },
+    { id: 11, code: 205, name: "Derongo" },
+    { id: 12, code: 206, name: "Digam" },
+    { id: 13, code: 207, name: "Haidawogam" },
+    { id: 14, code: 208, name: "Kaventikin" },
+    { id: 15, code: 209, name: "Kolebon" },
+    { id: 16, code: 210, name: "Korkit" },
+    { id: 17, code: 211, name: "Kumguit" },
+    { id: 18, code: 212, name: "Ningerum Tamaro" },
+    { id: 19, code: 213, name: "Nioksikwi" },
+    { id: 20, code: 214, name: "Ok Teditau" },
+    { id: 21, code: 215, name: "Walawam" },
+    { id: 22, code: 216, name: "Wogam" },
+    { id: 23, code: 217, name: "Wombon" },
+    { id: 24, code: 218, name: "Wurimkanatgo" },
+  ],
+  "Lower Ok Tedi": [
+    { id: 25, code: 301, name: "Ambaga" },
+    { id: 26, code: 302, name: "Atkamba" },
+    { id: 27, code: 303, name: "Bige" },
+    { id: 28, code: 304, name: "Birimkamba" },
+    { id: 29, code: 305, name: "Bongabun" },
+    { id: 30, code: 306, name: "Demasuke" },
+    { id: 31, code: 307, name: "Dome" },
+    { id: 32, code: 308, name: "Ieran" },
+    { id: 33, code: 309, name: "Iogi" },
+    { id: 34, code: 310, name: "Kawok" },
+    { id: 35, code: 311, name: "Komokpin" },
+    { id: 36, code: 312, name: "Konkonda" },
+    { id: 37, code: 313, name: "Kungembit" },
+    { id: 38, code: 314, name: "Kungim" },
+    { id: 39, code: 315, name: "Kwiape" },
+    { id: 40, code: 316, name: "Miamrae" },
+    { id: 41, code: 317, name: "Putmambin" },
+    { id: 42, code: 318, name: "Sarae" },
+    { id: 43, code: 319, name: "Senamrae" },
+    { id: 44, code: 320, name: "Solnae" },
+  ],
+  Highway: [
+    { id: 45, code: 401, name: "Awin Tamaro" },
+    { id: 46, code: 402, name: "Briompenai" },
+    { id: 47, code: 403, name: "Dande 1" },
+    { id: 48, code: 404, name: "Dande 2" },
+    { id: 49, code: 405, name: "Gii" },
+    { id: 50, code: 406, name: "Gre" },
+    { id: 51, code: 407, name: "Grehsore" },
+    { id: 52, code: 408, name: "Grengas" },
+    { id: 53, code: 409, name: "Hiorinkia" },
+    { id: 54, code: 410, name: "Hoponai" },
+    { id: 55, code: 411, name: "Hosokumgu" },
+    { id: 56, code: 412, name: "Hosonae" },
+    { id: 57, code: 413, name: "Ienkenai" },
+    { id: 58, code: 414, name: "Ipoknai" },
+    { id: 59, code: 415, name: "Kasrenai" },
+    { id: 60, code: 416, name: "Kwiloknai" },
+    { id: 61, code: 417, name: "Matkomnai" },
+    { id: 62, code: 418, name: "Menumsore" },
+    { id: 63, code: 419, name: "Miamsomnai" },
+    { id: 64, code: 420, name: "Mimigire" },
+    { id: 65, code: 421, name: "Pampenai" },
+    { id: 66, code: 422, name: "Rarengre" },
+    { id: 67, code: 423, name: "Rudmesuke" },
+    { id: 68, code: 424, name: "Sisimakam" },
+    { id: 69, code: 425, name: "Tapko" },
+    { id: 70, code: 426, name: "Timindemesuke" },
+    { id: 71, code: 427, name: "Tiomnai" },
+    { id: 72, code: 428, name: "Tope" },
+    { id: 73, code: 429, name: "Wangenai" },
+  ],
+  "Middle Fly": [
+    { id: 74, code: 501, name: "Aiambak" },
+    { id: 75, code: 502, name: "Bosset" },
+    { id: 76, code: 503, name: "Erecta" },
+    { id: 77, code: 504, name: "Karemgo" },
+    { id: 78, code: 505, name: "Kasa" },
+    { id: 79, code: 506, name: "Kaviananga" },
+    { id: 80, code: 507, name: "Komovai" },
+    { id: 81, code: 508, name: "Kuem" },
+    { id: 82, code: 509, name: "Kukujaba" },
+    { id: 83, code: 510, name: "Levame" },
+    { id: 84, code: 511, name: "Manda" },
+    { id: 85, code: 512, name: "Membok" },
+    { id: 86, code: 513, name: "Mepu" },
+    { id: 87, code: 514, name: "Mipan" },
+    { id: 88, code: 515, name: "Moian" },
+    { id: 159, code: 519, name: "Obo" },
+    { id: 89, code: 516, name: "Owa" },
+    { id: 90, code: 517, name: "Wangawanga" },
+    { id: 91, code: 518, name: "Yulawas" },
+  ],
+  "Suki Fly Gogo": [
+    { id: 92, code: 601, name: "Aewe" },
+    { id: 93, code: 602, name: "Baidowa" },
+    { id: 94, code: 603, name: "Dede Wasua" },
+    { id: 95, code: 604, name: "Dewara" },
+    { id: 96, code: 605, name: "Eniyawa Duru" },
+    { id: 97, code: 606, name: "Gwaku" },
+    { id: 98, code: 607, name: "Kautru" },
+    { id: 99, code: 608, name: "Kiru" },
+    { id: 100, code: 609, name: "Lewada" },
+    { id: 101, code: 610, name: "Pukaduka #1" },
+    { id: 102, code: 611, name: "Pukaduka #2" },
+    { id: 103, code: 612, name: "Riti" },
+    { id: 104, code: 613, name: "Sapuka" },
+    { id: 105, code: 614, name: "Serki" },
+    { id: 106, code: 615, name: "Sialowa" },
+    { id: 107, code: 616, name: "Suame" },
+  ],
+  Manawete: [
+    { id: 108, code: 701, name: "Arato" },
+    { id: 109, code: 702, name: "Aberegerema" },
+    { id: 110, code: 703, name: "Damera" },
+    { id: 111, code: 704, name: "Doumori" },
+    { id: 112, code: 705, name: "Kabaturi" },
+    { id: 113, code: 706, name: "Kawiapo" },
+    { id: 114, code: 707, name: "Kea" },
+    { id: 115, code: 708, name: "Kename" },
+    { id: 116, code: 709, name: "Kenedibi" },
+    { id: 117, code: 710, name: "Maduduwo" },
+    { id: 118, code: 711, name: "Maipani" },
+    { id: 119, code: 712, name: "Pagona #1" },
+    { id: 120, code: 713, name: "Pagona #2" },
+    { id: 121, code: 714, name: "Pedaya #1" },
+    { id: 122, code: 715, name: "Pedaya #2" },
+    { id: 123, code: 716, name: "Sagero" },
+    { id: 124, code: 717, name: "Tire'ere" },
+    { id: 125, code: 718, name: "Urio" },
+    { id: 126, code: 719, name: "Waliyama" },
+    { id: 127, code: 720, name: "Wariobodoro" },
+  ],
+  Kiwaba: [
+    { id: 128, code: 801, name: "Agobaro" },
+    { id: 129, code: 802, name: "Aibinio" },
+    { id: 130, code: 803, name: "Buria" },
+    { id: 131, code: 804, name: "Gesowa" },
+    { id: 132, code: 805, name: "Iasa" },
+    { id: 133, code: 806, name: "Ipisia" },
+    { id: 134, code: 807, name: "Isumo" },
+    { id: 135, code: 808, name: "Kubira" },
+    { id: 136, code: 809, name: "Oromosapua" },
+    { id: 137, code: 810, name: "Sagapari" },
+    { id: 138, code: 811, name: "Saguane" },
+    { id: 139, code: 812, name: "Samari" },
+    { id: 140, code: 813, name: "Wapaura" },
+    { id: 141, code: 814, name: "Wapi" },
+    { id: 142, code: 815, name: "Sepe Auti" },
+    { id: 143, code: 816, name: "U'Uwo" },
+  ],
+  Dudi: [
+    { id: 144, code: 901, name: "Aduru" },
+    { id: 145, code: 902, name: "Baramura" },
+    { id: 146, code: 903, name: "Daware" },
+    { id: 147, code: 904, name: "Kadawa" },
+    { id: 148, code: 905, name: "Katatai" },
+    { id: 149, code: 906, name: "Koabu" },
+    { id: 150, code: 907, name: "Madame" },
+    { id: 151, code: 908, name: "Madiri (Tirio 1)" },
+    { id: 152, code: 909, name: "Mutam" },
+    { id: 153, code: 910, name: "Parama" },
+    { id: 154, code: 911, name: "Severemabu" },
+    { id: 155, code: 912, name: "Sui" },
+    { id: 156, code: 913, name: "Tapila" },
+    { id: 157, code: 914, name: "Tirio 2" },
+    { id: 158, code: 915, name: "Wederehiamo" },
+  ],
+};
+
+const REGION_LIST = Object.keys(REGION_VILLAGES);
+
 const INITIAL_STATE = {
   // Header
+  regionName: "",
   villageName: "",
+  villageCode: "",
+  villageId: "",
   province: "",
   district: "",
   llg: "",
@@ -31,7 +217,7 @@ const INITIAL_STATE = {
   households: "",
   employedCount: "",
 
-  // Section 2 - Education access table
+  // Section 2
   educationAccess: [
     {
       type: "Elementary / Primary School",
@@ -52,7 +238,7 @@ const INITIAL_STATE = {
   elementaryTeachers: "",
   cmcaFunding: "",
 
-  // Section 3 - Health access table
+  // Section 3
   healthAccess: [
     {
       type: "Aid Post / Basic Health",
@@ -99,7 +285,7 @@ const INITIAL_STATE = {
 
   // Section 6
   wdc: "",
-  vpc: "",
+  vpcCommittee: "",
   churches: "",
   womensGroup: "",
   youthGroup: "",
@@ -135,9 +321,7 @@ export default function App() {
       return INITIAL_STATE;
     }
   });
-  const [savedMsg, setSavedMsg] = useState("");
 
-  // Auto-save
   useEffect(() => {
     const t = setTimeout(() => {
       localStorage.setItem("villageSurvey", JSON.stringify(form));
@@ -166,6 +350,29 @@ export default function App() {
         : [...f[key], value],
     }));
 
+  // Handle region change — reset village
+  const handleRegionChange = (region) => {
+    setForm((f) => ({
+      ...f,
+      regionName: region,
+      villageName: "",
+      villageCode: "",
+      villageId: "",
+    }));
+  };
+
+  // Handle village change — store name + code + id
+  const handleVillageChange = (villageName) => {
+    const villages = REGION_VILLAGES[form.regionName] || [];
+    const selected = villages.find((v) => v.name === villageName);
+    setForm((f) => ({
+      ...f,
+      villageName: villageName,
+      villageCode: selected ? selected.code : "",
+      villageId: selected ? selected.id : "",
+    }));
+  };
+
   const exportJSON = () => {
     const blob = new Blob([JSON.stringify(form, null, 2)], {
       type: "application/json",
@@ -179,10 +386,11 @@ export default function App() {
   };
 
   const exportCSV = () => {
-    // Flatten form data for CSV
     const flatData = {
-      // Header
+      regionName: form.regionName,
       villageName: form.villageName,
+      villageCode: form.villageCode,
+      villageId: form.villageId,
       province: form.province,
       district: form.district,
       llg: form.llg,
@@ -205,13 +413,9 @@ export default function App() {
       magistrate: form.magistrate,
       magistratePhone: form.magistratePhone,
       enumerator: form.enumerator,
-
-      // Section 1
       population: form.population,
       households: form.households,
       employedCount: form.employedCount,
-
-      // Section 2 - Education (flatten tables)
       elementarySchoolInVillage: form.educationAccess[0].inVillage,
       elementarySchoolNearest: form.educationAccess[0].nearestLocation,
       elementarySchoolTravelMode: form.educationAccess[0].travelMode,
@@ -223,8 +427,6 @@ export default function App() {
       elementaryChildren: form.elementaryChildren,
       elementaryTeachers: form.elementaryTeachers,
       cmcaFunding: form.cmcaFunding,
-
-      // Section 3 - Health (flatten tables)
       aidPostNearest: form.healthAccess[0].nearestLocation,
       aidPostTravelMode: form.healthAccess[0].travelMode,
       aidPostTravelTime: form.healthAccess[0].travelTime,
@@ -240,14 +442,10 @@ export default function App() {
       waterTime: form.waterTime,
       waterYearRound: form.waterYearRound,
       toiletType: form.toiletType,
-
-      // Section 4
       accessibility: form.accessibility,
       lightSource: form.lightSource,
       electricityOwner: form.electricityOwner,
       mobileCoverage: form.mobileCoverage,
-
-      // Section 5
       mainMarket: form.mainMarket,
       mainGoods: form.mainGoods.join("; "),
       marketFrequency: form.marketFrequency,
@@ -257,18 +455,14 @@ export default function App() {
       timeToMarket: form.timeToMarket,
       challenges: form.challenges.join("; "),
       otherChallenge: form.otherChallenge,
-
-      // Section 6
       wdc: form.wdc,
-      vpc: form.vpc,
+      vpcCommittee: form.vpcCommittee,
       churches: form.churches,
       womensGroup: form.womensGroup,
       youthGroup: form.youthGroup,
       communityPolice: form.communityPolice,
       bankingAgent: form.bankingAgent,
       internet: form.internet,
-
-      // Section 7
       lawOrderProblems: form.lawOrderProblems,
       lawOrderIssue1: form.lawOrderIssues[0],
       lawOrderIssue2: form.lawOrderIssues[1],
@@ -277,8 +471,6 @@ export default function App() {
       otherPriority: form.otherPriority,
       prioritiesIdentifiedBy: form.prioritiesIdentifiedBy,
       villagersApprove: form.villagersApprove,
-
-      // Section 8
       womenInvolved: form.womenInvolved,
       womenInvolvementLevel: form.womenInvolvementLevel,
       leaderCooperation: form.leaderCooperation,
@@ -286,16 +478,12 @@ export default function App() {
       ngo1: form.ngoList[0],
       ngo2: form.ngoList[1],
       ngo3: form.ngoList[2],
-
-      // Metadata
       exportDate: new Date().toISOString(),
     };
 
-    // Convert to CSV
     const headers = Object.keys(flatData);
     const values = headers.map((h) => {
       let val = flatData[h];
-      // Escape quotes and wrap in quotes if contains comma, quote, or newline
       if (
         typeof val === "string" &&
         (val.includes(",") || val.includes('"') || val.includes("\n"))
@@ -308,8 +496,6 @@ export default function App() {
     });
 
     const csvContent = [headers.join(","), values.join(",")].join("\n");
-
-    // Add UTF-8 BOM for Excel compatibility
     const blob = new Blob(["\uFEFF" + csvContent], {
       type: "text/csv;charset=utf-8;",
     });
@@ -350,13 +536,16 @@ export default function App() {
     return Math.round((filled / keys.length) * 100);
   };
 
+  // Get villages for selected region
+  const availableVillages = REGION_VILLAGES[form.regionName] || [];
+
   return (
     <div className="app">
       <header className="topbar">
         <div className="brand">
           <h1>🏘️ Village Socioeconomic Assessment Survey</h1>
           <span className="subtitle">
-            CMCA Trust • Field Data Collection Tool
+            CMCA Communities • Field Data Collection
           </span>
         </div>
         <div className="actions">
@@ -403,12 +592,41 @@ export default function App() {
         <section id="sec-0" className="card">
           <h2>📍 Village & Contact Information</h2>
           <div className="grid-2">
-            <Field label="Village Name">
-              <input
-                value={form.villageName}
-                onChange={(e) => upd("villageName", e.target.value)}
-              />
+            {/* REGION DROPDOWN */}
+            <Field label="Region Name *">
+              <select
+                value={form.regionName}
+                onChange={(e) => handleRegionChange(e.target.value)}
+              >
+                <option value="">-- Select Region --</option>
+                {REGION_LIST.map((r) => (
+                  <option key={r} value={r}>
+                    {r}
+                  </option>
+                ))}
+              </select>
             </Field>
+
+            {/* VILLAGE DROPDOWN (cascading) */}
+            <Field label="Village Name *">
+              <select
+                value={form.villageName}
+                onChange={(e) => handleVillageChange(e.target.value)}
+                disabled={!form.regionName}
+              >
+                <option value="">
+                  {form.regionName
+                    ? "-- Select Village --"
+                    : "Select a Region first"}
+                </option>
+                {availableVillages.map((v) => (
+                  <option key={v.id} value={v.name}>
+                    {v.name} (Code: {v.code})
+                  </option>
+                ))}
+              </select>
+            </Field>
+
             <Field label="Province">
               <input
                 value={form.province}
@@ -452,6 +670,13 @@ export default function App() {
               />
             </Field>
           </div>
+
+          {form.villageName && (
+            <div className="info-banner">
+              ✅ Selected: <strong>{form.villageName}</strong> (Village Code:{" "}
+              {form.villageCode}, Region: {form.regionName})
+            </div>
+          )}
 
           <h3>Key Contacts</h3>
           <div className="grid-2">
@@ -1012,8 +1237,8 @@ export default function App() {
             />
             <YesNo
               label="26. Village Planning Committee (VPC)"
-              value={form.vpc}
-              onChange={(v) => upd("vpc", v)}
+              value={form.vpcCommittee}
+              onChange={(v) => upd("vpcCommittee", v)}
             />
             <YesNo
               label="27. Churches"
